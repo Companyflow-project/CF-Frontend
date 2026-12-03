@@ -144,13 +144,19 @@ export const AdminCreateCompanyPage: React.FC = () => {
     }
   };
 
-  // Auto-generate internal name from contact name
+  // Auto-generate internal name from contact name. Danish letters are spelled out (Jørgensen →
+  // joergensen) and accents dropped (é → e), rather than removed.
   const handleContactNameChange = (value: string) => {
     set('contactName', value);
     set(
       'contactInternalName',
       value
         .toLowerCase()
+        .replace(/æ/g, 'ae')
+        .replace(/ø/g, 'oe')
+        .replace(/å/g, 'aa')
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
         .replace(/\s+/g, '.')
         .replace(/[^a-z0-9.]/g, '')
     );
