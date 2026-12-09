@@ -1009,6 +1009,16 @@ export const HandbookPagesPage: React.FC = () => {
                                                 >
                                                     {page.title}
                                                 </button>
+                                                {/* Several pages can share a title when each is for its own employment type
+                                                    (Degoan kept one text per type inside one page) — name the types so they can be told apart. */}
+                                                {page.employmentTypeNames && page.employmentTypeNames.length > 0 && (
+                                                    <Badge
+                                                        className="bg-[#e0ecff] text-[#1e3a8a] border-0 rounded-[6px] px-2.5 py-0.5 text-xs min-w-0 max-w-[320px]"
+                                                        title={`${t('tag.employmentType')}: ${page.employmentTypeNames.join(', ')}`}
+                                                    >
+                                                        <span className="truncate">{page.employmentTypeNames.join(', ')}</span>
+                                                    </Badge>
+                                                )}
                                                 {/* Badge: "CompanyFlow text" only when premade page uses template text (not when user added their own) */}
                                                 {page.badge === 'premade' && page.hasSelectableTexts && !page.hasCustomBody && (
                                                     <Badge className="bg-[#d4f4e6] text-[#1a5948] border-0 rounded-[6px] px-2.5 py-0.5 text-xs flex-shrink-0">
@@ -1043,7 +1053,7 @@ export const HandbookPagesPage: React.FC = () => {
                                                     if (page.hasDocuments) activities.push(t('tag.documents'));
                                                     if (page.hasLinks) activities.push(t('tag.links'));
                                                     if (page.hasImage) activities.push(t('tag.image'));
-                                                    if (page.hasEmploymentTypeRestriction) activities.push(t('tag.employmentType'));
+                                                    if (page.hasEmploymentTypeRestriction && !page.employmentTypeNames?.length) activities.push(t('tag.employmentType'));
                                                     if (page.hasDepartmentRestriction) activities.push(t('tag.department'));
                                                     return activities.length > 0 ? (
                                                         <span className="text-xs italic text-gray-400 flex-shrink-0 whitespace-nowrap">

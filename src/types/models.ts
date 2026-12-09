@@ -145,6 +145,7 @@ export interface HandbookNode {
   hasText?: boolean;
   hasReceipt?: boolean;
   hasEmploymentTypeRestriction?: boolean;
+  employmentTypeNames?: string[];
   hasDepartmentRestriction?: boolean;
   isDeletable: boolean;
   pages?: HandbookNode[];
