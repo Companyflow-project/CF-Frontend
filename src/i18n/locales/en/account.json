@@ -85,7 +85,7 @@
   "companyProfile.field.street": "Street/road number",
   "companyProfile.field.town": "Town",
   "companyProfile.field.zipCode": "Zip Code",
-  "companyProfile.field.mobile": "Mobile",
+  "companyProfile.field.mobile": "Phone",
   "companyProfile.field.senderName": "Sender name",
   "companyProfile.senderNameNote": "Shown as the sender of text messages. Max 11 characters: letters A–Z (no æ, ø, å), numbers and spaces. Leave empty to use “{{sender}}”.",
   "companyProfile.logo.upload": "Click to upload company logo",

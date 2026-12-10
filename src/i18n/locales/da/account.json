@@ -85,7 +85,7 @@
   "companyProfile.field.street": "Gade/vejnummer",
   "companyProfile.field.town": "By",
   "companyProfile.field.zipCode": "Postnummer",
-  "companyProfile.field.mobile": "Mobil",
+  "companyProfile.field.mobile": "Telefon",
   "companyProfile.field.senderName": "Afsendernavn",
   "companyProfile.senderNameNote": "Vises som afsender på SMS'er. Maks 11 tegn: bogstaverne A–Z (ikke æ, ø, å), tal og mellemrum. Lad feltet stå tomt for at bruge „{{sender}}“.",
   "companyProfile.logo.upload": "Klik for at uploade virksomhedslogo",
