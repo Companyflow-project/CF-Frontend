@@ -196,8 +196,10 @@ export const EmployeesTable: React.FC<EmployeesTableProps> = ({
   const someSelected = selectedIds.length > 0 && !allSelected;
 
   return (
-    <div className="w-full overflow-x-auto">
-      <Table className="w-full min-w-[860px] text-[13px]">
+    // No scrolling of its own: the page's box scrolls both ways, so the sideways scrollbar stays
+    // in view instead of sitting below the last row.
+    <div className="w-full">
+      <Table className="w-full min-w-[860px] text-[13px]" wrapperClassName="relative w-full">
         <TableHeader className="bg-[#f5fbf8]">
           <TableRow className="border-b border-[#dbe8e1]">
             <TableHead className="w-10 min-w-[40px]">
