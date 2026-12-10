@@ -78,6 +78,11 @@ export const HandbookPageEditor: React.FC<HandbookPageEditorProps> = ({
     const [documents, setDocuments] = useState<DocumentItem[]>([]);
     const [links, setLinks] = useState<LinkItem[]>([]);
     const [owners, setOwners] = useState<number[]>([]);
+    // Only the company's administrators can be responsible for a page. Someone already chosen
+    // stays listed, so they can be unticked.
+    const ownerCandidates = (employees ?? []).filter(
+        (e) => e.isBusinessAdmin || owners.includes(parseInt(e.id, 10)),
+    );
     const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
 
     // Other settings
@@ -849,9 +854,9 @@ export const HandbookPageEditor: React.FC<HandbookPageEditorProps> = ({
                                     <Loader2 className="h-4 w-4 animate-spin" />
                                     {t('editor.loadingEmployees')}
                                 </div>
-                            ) : employees && employees.length > 0 ? (
+                            ) : ownerCandidates.length > 0 ? (
                                 <div className="space-y-2">
-                                    {employees.map((employee) => {
+                                    {ownerCandidates.map((employee) => {
                                         const employeeId = parseInt(employee.id, 10);
                                         const isCurrentUser = user?.id === employee.accountId;
                                         const isSelected = owners.includes(employeeId);
