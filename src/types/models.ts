@@ -146,6 +146,9 @@ export interface HandbookNode {
   hasReceipt?: boolean;
   hasEmploymentTypeRestriction?: boolean;
   employmentTypeNames?: string[];
+  /** Admins only, on pages that ask for a receipt: employees who signed / employees the page is meant for. */
+  receiptSigned?: number;
+  receiptTotal?: number;
   hasDepartmentRestriction?: boolean;
   isDeletable: boolean;
   pages?: HandbookNode[];

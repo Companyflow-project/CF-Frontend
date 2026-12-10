@@ -487,5 +487,14 @@
   "books.notFound": "The handbook no longer exists. You are now viewing the staff handbook.",
   "books.publishAudience": "The message is only sent to the employees who can see this handbook.",
   "books.notAvailable": "The handbook isn't available",
-  "books.notAvailableDesc": "This handbook doesn't exist, or it isn't meant for you. Contact your administrator if you think you should be able to see it."
+  "books.notAvailableDesc": "This handbook doesn't exist, or it isn't meant for you. Contact your administrator if you think you should be able to see it.",
+  "receipts.tag": "Receipt {{signed}}/{{total}}",
+  "receipts.open": "See who has confirmed reading the page",
+  "receipts.title": "Receipts – {{title}}",
+  "receipts.summary": "{{signed}} of {{total}} employees have confirmed reading the page.",
+  "receipts.help": "Employees the page is for, and when they confirmed reading it.",
+  "receipts.loading": "Loading receipts...",
+  "receipts.failed": "The receipts could not be loaded.",
+  "receipts.none": "The page isn't for any employees yet.",
+  "receipts.notSigned": "Not confirmed"
 }

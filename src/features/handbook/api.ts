@@ -119,6 +119,13 @@ interface ReorderHandbookResponse {
 }
 
 /** Viewer page meta: receipt requirement and tracking status (from page details response). */
+/** Who a page is meant for and when they signed it (GET /handbook/pages/:id/receipts, admins). */
+export interface PageReceipts {
+  signed: number;
+  total: number;
+  employees: Array<{ uid: number; name: string; signedAt: number | null }>;
+}
+
 export interface HandbookViewerPageMeta {
   field_receipt_value: number;
   trackingStatus: {
@@ -256,6 +263,13 @@ export const handbookApi = {
    * GET /api/handbook/viewer-page/:nid (or equivalent)
    * Used to show "Mark as Read" and last viewed/signed dates.
    */
+  /** Admins: everyone the page is meant for, and when they signed it. */
+  async getPageReceipts(nid: number): Promise<PageReceipts> {
+    requireValidNid(nid);
+    const response = await axiosClient.get<PageReceipts>(`/handbook/pages/${nid}/receipts`);
+    return response.data;
+  },
+
   async getHandbookViewerPageMeta(nid: number): Promise<HandbookViewerPageMeta | null> {
     requireValidNid(nid);
     try {

@@ -18,6 +18,7 @@ import { HandbookPageEditor } from '../components/handbook-page-editor';
 import { AddPageModal } from '../components/add-page-modal';
 import { SneakPeekModal } from '../components/sneak-peek-modal';
 import { PageQrDialog } from '../components/page-qr-dialog';
+import { PageReceiptsDialog } from '../components/page-receipts-dialog';
 import { PreviewHandbookModal } from '../components/preview-handbook-modal';
 import { ExtraHandbooksBar } from '../components/extra-handbooks-bar';
 import { handbookApi, type HandbookBooks, type HandbookKind } from '../api';
@@ -114,6 +115,7 @@ export const HandbookPagesPage: React.FC = () => {
     const [previewModalOpen, setPreviewModalOpen] = useState(false);
     const [sneakPeekPage, setSneakPeekPage] = useState<{ id: number; title: string } | null>(null);
     const [qrPage, setQrPage] = useState<{ id: number; title: string; published: boolean } | null>(null);
+    const [receiptsPage, setReceiptsPage] = useState<{ id: number; title: string } | null>(null);
 
     // Delete confirmation modal
     const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
@@ -1048,7 +1050,7 @@ export const HandbookPagesPage: React.FC = () => {
                                                     if (page.badge === 'custom') activities.push(t('tag.customPage'));
                                                     if (page.hasCustomBody) activities.push(t('tag.addedText'));
                                                     if (!page.hasCustomBody && !page.hasSelectableTexts) activities.push(t('tag.noText'));
-                                                    if (page.hasReceipt) activities.push(t('tag.receipt'));
+                                                    if (page.hasReceipt && page.receiptTotal == null) activities.push(t('tag.receipt'));
                                                     if (page.hasNote) activities.push(t('tag.notes'));
                                                     if (page.hasDocuments) activities.push(t('tag.documents'));
                                                     if (page.hasLinks) activities.push(t('tag.links'));
@@ -1061,6 +1063,17 @@ export const HandbookPagesPage: React.FC = () => {
                                                         </span>
                                                     ) : null;
                                                 })()}
+                                                {/* How many of the page's employees have confirmed reading it; opens the list. */}
+                                                {page.hasReceipt && page.receiptTotal != null && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => { e.stopPropagation(); setReceiptsPage({ id: page.id, title: page.title }); }}
+                                                        className="text-xs flex-shrink-0 whitespace-nowrap rounded-[6px] border border-[#c8d8d3] bg-white px-2 py-0.5 text-[#1a5948] hover:bg-[#f0f7f4]"
+                                                        title={t('receipts.open')}
+                                                    >
+                                                        {t('receipts.tag', { signed: page.receiptSigned ?? 0, total: page.receiptTotal })}
+                                                    </button>
+                                                )}
                                                 {isExpanded && (
                                                     <span className="text-xs text-gray-400 italic flex-shrink-0">{t('pages.noTextDraft')}</span>
                                                 )}
@@ -1335,6 +1348,14 @@ export const HandbookPagesPage: React.FC = () => {
                 />
             )}
 
+            {receiptsPage && (
+                <PageReceiptsDialog
+                    open
+                    onClose={() => setReceiptsPage(null)}
+                    pageId={receiptsPage.id}
+                    pageTitle={receiptsPage.title}
+                />
+            )}
             {qrPage && (
                 <PageQrDialog
                     open

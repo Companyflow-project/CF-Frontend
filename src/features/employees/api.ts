@@ -93,6 +93,15 @@ export const employeesApi = {
     }
   },
 
+  /** Admins: the handbook pages the employee has signed ("Jeg har læst dette"), newest first. */
+  async getEmployeeReceipts(id: string, lang = 'da'): Promise<Array<{ nid: number; title: string; signedAt: number }>> {
+    const response = await axiosClient.get<{ data: Array<{ nid: number; title: string; signedAt: number }> }>(
+      `/employees/${id}/receipts`,
+      { params: { lang } }
+    );
+    return response.data?.data ?? [];
+  },
+
   async getEmployeeStatistics(id: string): Promise<EmployeeStatisticsData> {
     const response = await axiosClient.get<ApiResponse<EmployeeStatisticsData> | EmployeeStatisticsData>(
       `/employees/${id}/statistics`

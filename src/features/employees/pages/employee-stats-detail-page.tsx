@@ -14,6 +14,7 @@ import { employeesApi } from '../api';
 import { Employee, EmployeeSummaryStat, EmployeePageViewStat } from '@/types/models';
 import { companiesApi, type LicenseUsage } from '@/features/companies/api';
 import { useAuth } from '@/context/auth-context';
+import { isAdminRole } from '@/lib/utils';
 
 export const EmployeeStatsDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -40,6 +41,17 @@ export const EmployeeStatsDetailPage: React.FC = () => {
   const [modalStats, setModalStats] = useState<EmployeePageViewStat[]>([]);
 
   const [licenseUsage, setLicenseUsage] = useState<LicenseUsage | null>(null);
+  // Pages this employee has confirmed reading ("Jeg har læst dette"); admins only.
+  const [receipts, setReceipts] = useState<Array<{ nid: number; title: string; signedAt: number }> | null>(null);
+  const { i18n } = useTranslation();
+  useEffect(() => {
+    if (!id || !isAdminRole(user?.role)) { setReceipts(null); return; }
+    let cancelled = false;
+    employeesApi.getEmployeeReceipts(id, i18n.language === 'en' ? 'en' : 'da')
+      .then((r) => { if (!cancelled) setReceipts(r); })
+      .catch(() => { if (!cancelled) setReceipts(null); });
+    return () => { cancelled = true; };
+  }, [id, user?.role, i18n.language]);
 
   useEffect(() => {
     if (!id) return;
@@ -353,6 +365,33 @@ export const EmployeeStatsDetailPage: React.FC = () => {
               </div>
             </CardContent>
           </Card>
+
+          {receipts && (
+            <Card className="mt-6 bg-white border border-[#e5efea] rounded-[22px] shadow-[0_18px_45px_rgba(14,51,38,0.08)]">
+              <CardHeader>
+                <CardTitle className="text-base font-bold text-[#0f172a]">{t('receipts.title')}</CardTitle>
+                <p className="text-sm text-[#6b7475]">{t('receipts.help')}</p>
+              </CardHeader>
+              <CardContent>
+                {receipts.length === 0 ? (
+                  <p className="text-sm text-[#7b8a85]">{t('receipts.none')}</p>
+                ) : (
+                  <ul className="divide-y divide-[#e5ece9]">
+                    {receipts.map((r) => (
+                      <li key={r.nid} className="flex items-center justify-between gap-3 py-2 text-sm">
+                        <span className="truncate text-[#0d0e0e]">{r.title}</span>
+                        <span className="flex-shrink-0 text-[#1a5948]">
+                          {new Date(r.signedAt * 1000).toLocaleDateString(i18n.language === 'en' ? 'en-GB' : 'da-DK', {
+                            day: 'numeric', month: 'short', year: 'numeric',
+                          })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+            </Card>
+          )}
         </>
       )}
 

@@ -343,5 +343,8 @@
   "form.sendSmsInviteNoNumber": "Indtast et mobilnummer for at kunne sende en SMS-invitation.",
   "followUp.defaultSms": "Hej [recipient name]! Du har nu adgang til personalehåndbogen hos [company name]. Log ind her: [login]",
   "followUp.defaultSubject": "Adgang til personalehåndbogen",
-  "followUp.defaultEmail": "<p>Hej [recipient name],</p><p>Du har nu adgang til personalehåndbogen. Klik på linket nedenfor for at logge direkte ind i håndbogen.</p><p>[login]</p><p>Venlig hilsen<br/>[company name]</p>"
+  "followUp.defaultEmail": "<p>Hej [recipient name],</p><p>Du har nu adgang til personalehåndbogen. Klik på linket nedenfor for at logge direkte ind i håndbogen.</p><p>[login]</p><p>Venlig hilsen<br/>[company name]</p>",
+  "receipts.title": "Kvitteringer",
+  "receipts.help": "Sider i håndbogen, som medarbejderen har kvitteret for at have læst.",
+  "receipts.none": "Medarbejderen har ikke kvitteret for nogen sider endnu."
 }

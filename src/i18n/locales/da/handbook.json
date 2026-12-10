@@ -487,5 +487,14 @@
   "books.notFound": "Håndbogen findes ikke længere. Du ser nu personalehåndbogen.",
   "books.publishAudience": "Beskeden sendes kun til de medarbejdere, der kan se denne håndbog.",
   "books.notAvailable": "Håndbogen er ikke tilgængelig",
-  "books.notAvailableDesc": "Denne håndbog findes ikke, eller den er ikke til dig. Kontakt din administrator, hvis du mener, du burde kunne se den."
+  "books.notAvailableDesc": "Denne håndbog findes ikke, eller den er ikke til dig. Kontakt din administrator, hvis du mener, du burde kunne se den.",
+  "receipts.tag": "Kvittering {{signed}}/{{total}}",
+  "receipts.open": "Se hvem der har kvitteret for siden",
+  "receipts.title": "Kvitteringer – {{title}}",
+  "receipts.summary": "{{signed}} af {{total}} medarbejdere har kvitteret for at have læst siden.",
+  "receipts.help": "Medarbejdere, som siden er til, og hvornår de har kvitteret.",
+  "receipts.loading": "Indlæser kvitteringer...",
+  "receipts.failed": "Kvitteringerne kunne ikke hentes.",
+  "receipts.none": "Siden er ikke til nogen medarbejdere endnu.",
+  "receipts.notSigned": "Ikke kvitteret"
 }
