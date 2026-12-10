@@ -132,6 +132,8 @@ export const employeesApi = {
     responsibilityIds?: number[];
     /** Language codes assigned to this employee */
     languages?: string[];
+    /** The employee's department ("Afdeling"); null = none */
+    departmentId?: number | null;
   }): Promise<Employee> {
     const requestBody = {
       name: payload.name,
@@ -155,6 +157,7 @@ export const employeesApi = {
       ...(payload.sendSmsInvite && { sendSmsInvite: true }),
       ...(payload.customMessage && { customMessage: payload.customMessage }),
       ...(payload.languages && payload.languages.length > 0 && { languages: payload.languages }),
+      ...(payload.departmentId != null && { departmentId: payload.departmentId }),
     };
 
     const response = await axiosClient.post<ApiResponse<BackendEmployeeLike> | BackendEmployeeLike>('/employees', requestBody);
@@ -195,6 +198,8 @@ export const employeesApi = {
       sendSmsInvite?: boolean;
       /** Optional custom message included in the welcome email when sendEmailType is 'customized' */
       customMessage?: string;
+      /** The employee's department ("Afdeling"); null removes it */
+      departmentId?: number | null;
     }
   ): Promise<Employee> {
     const requestBody: Record<string, unknown> = {};
@@ -221,6 +226,7 @@ export const employeesApi = {
     if (payload.languages !== undefined) {
       requestBody.languages = payload.languages;
     }
+    if (payload.departmentId !== undefined) requestBody.departmentId = payload.departmentId;
     if (payload.sendEmailType && payload.sendEmailType !== 'no') {
       requestBody.sendEmailType = payload.sendEmailType;
     }
